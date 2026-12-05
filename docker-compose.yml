@@ -1,0 +1,26 @@
+# Daily stack: PostgreSQL and Redis only.
+# The API and the web page run on the host, not in containers.
+# Ports are bound to 127.0.0.1. The password is for this local database.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: smartkb
+      POSTGRES_PASSWORD: smartkb_dev
+      POSTGRES_DB: smartkb
+    ports:
+      - "127.0.0.1:5432:5432"
+    mem_limit: 512m
+    volumes:
+      - smartkb-pg:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    mem_limit: 192m
+
+volumes:
+  smartkb-pg:

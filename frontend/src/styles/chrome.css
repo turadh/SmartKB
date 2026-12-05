@@ -1,0 +1,81 @@
+.boot,
+.forbidden {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.forbidden {
+  text-align: center;
+}
+
+.forbidden-link {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.page-header h1 {
+  margin-bottom: 4px;
+}
+
+.crumb {
+  margin: 0;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.page-header-extra {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-badge,
+.wait-badge,
+.role-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.demo-badge {
+  background: #fff7e6;
+  color: #d48806;
+}
+
+.wait-badge,
+.role-pill {
+  background: #f5f5f5;
+  color: var(--text-h);
+}
+
+.admin-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}

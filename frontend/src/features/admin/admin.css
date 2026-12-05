@@ -1,0 +1,54 @@
+.admin-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.admin-form label,
+.stack-form label {
+  display: grid;
+  gap: 6px;
+  color: var(--text);
+  font-size: 13px;
+}
+
+.admin-form input,
+.admin-form select,
+.stack-form input,
+.stack-form select,
+.stack-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.inline-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.inline-checks label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.help {
+  margin: 8px 0 0;
+  color: #8c8c8c;
+  font-size: 13px;
+}
+
+.split-2 {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .split-2 {
+    grid-template-columns: 1fr;
+  }
+}

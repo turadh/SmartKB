@@ -1,0 +1,15 @@
+# Python 3.14 — keep versions recent enough for 3.14 wheels
+fastapi>=0.121.0,<0.129.0
+uvicorn>=0.38.0,<0.41.0
+httpx>=0.28.0,<0.29.0
+pytest>=8.4.0,<9.0.0
+sqlalchemy>=2.0.40,<2.1.0
+alembic>=1.16.0,<2.0.0
+psycopg[binary]>=3.2.0,<4.0.0
+bcrypt>=4.2.0,<5.0.0
+PyJWT>=2.10.0,<3.0.0
+python-multipart>=0.0.20,<1.0.0
+redis>=6.1.0,<7.0.0
+celery>=5.4.0,<6.0.0
+pypdf>=5.0.0,<7.0.0
+psutil>=6.0.0,<8.0.0

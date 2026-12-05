@@ -1,0 +1,83 @@
+.library-panel,
+.table-wrap {
+  margin-top: 16px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.library-panel {
+  padding: 16px 18px;
+}
+
+.library-panel h2 {
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: end;
+  margin-top: 16px;
+}
+
+.toolbar label {
+  min-width: 220px;
+}
+
+.toolbar button,
+.table-actions button,
+.library-panel button {
+  margin-top: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.data-table th,
+.data-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.data-table th {
+  color: #8c8c8c;
+  font-weight: 500;
+  background: #fafafa;
+}
+
+.data-table a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none;
+}
+
+.empty-row {
+  color: var(--text);
+}
+
+.table-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scope-note {
+  margin: 8px 0 0;
+  color: #8c8c8c;
+  font-size: 13px;
+}

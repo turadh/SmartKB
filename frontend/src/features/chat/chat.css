@@ -1,0 +1,228 @@
+.desk {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  background: #f7f9fc;
+}
+
+.desk-open {
+  grid-template-columns: 260px minmax(0, 1fr) 320px;
+}
+
+.desk-history,
+.desk-source {
+  background: #fff;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.desk-history {
+  border-right: 1px solid var(--border);
+}
+
+.desk-history-head {
+  display: grid;
+  gap: 10px;
+  padding: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.desk-history-head h1 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.desk-history-head p,
+.desk-empty,
+.source-missing {
+  margin: 0;
+  color: #8c8c8c;
+  font-size: 13px;
+}
+
+.desk-history-head button,
+.desk-source button,
+.source-links button {
+  margin-top: 0;
+}
+
+.desk-list {
+  overflow: auto;
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 12px;
+}
+
+.desk-list button {
+  margin-top: 0;
+}
+
+.desk-thread {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.desk-status {
+  margin: 0;
+  padding: 10px 20px 0;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.desk-log {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 20px 8px;
+}
+
+.desk-thread .chat-composer {
+  margin: 12px 20px 16px;
+}
+
+.source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.source-links button,
+.answer-actions button {
+  border-color: var(--accent-border);
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.answer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.answer-actions button[aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.bubble .markdown p {
+  white-space: normal;
+}
+
+.markdown p,
+.markdown ul,
+.markdown ol,
+.markdown pre,
+.markdown table {
+  margin: 0 0 8px;
+}
+
+.markdown p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown h3,
+.markdown h4,
+.markdown h5 {
+  margin: 8px 0 4px;
+  font-size: 16px;
+}
+
+.markdown ul,
+.markdown ol {
+  padding-left: 1.2em;
+}
+
+.markdown code {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: var(--code-bg);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.markdown pre {
+  padding: 10px 12px;
+  overflow: auto;
+  border-radius: 8px;
+  background: var(--code-bg);
+}
+
+.markdown pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.markdown table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.markdown th,
+.markdown td {
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.desk-source {
+  border-left: 1px solid var(--border);
+  padding: 16px;
+  overflow: auto;
+  gap: 8px;
+}
+
+.desk-source-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.desk-source h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.source-label {
+  margin: 8px 0 0;
+  color: #8c8c8c;
+  font-size: 12px;
+}
+
+.desk-source blockquote {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7f9fc;
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+  .desk,
+  .desk-open {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(180px, 32vh) minmax(0, 1fr);
+  }
+
+  .desk-open {
+    grid-template-rows: minmax(160px, 28vh) minmax(0, 1fr) auto;
+  }
+
+  .desk-source {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    max-height: 280px;
+  }
+}

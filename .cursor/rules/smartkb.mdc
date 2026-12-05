@@ -1,0 +1,46 @@
+
+---
+description: SmartKB project development rules
+alwaysApply: true
+---
+
+# SmartKB 项目规则
+
+## 项目定位
+SmartKB 是一个 AI 企业知识库与智能客服平台。
+采用模块化单体架构，不拆分微服务。
+
+## 技术栈
+- Backend: Python, FastAPI, Pydantic
+- Frontend: React, TypeScript, Vite
+- Database: PostgreSQL, pgvector
+- ORM: SQLAlchemy 2.x
+- Migration: Alembic
+- Cache: Redis
+- Testing: Pytest, HTTPX, Playwright
+
+## 开发原则
+1. 每次只完成用户指定的一个小任务。
+2. 修改代码前先阅读相关现有代码。
+3. 不要重写已经实现的功能。
+4. 不要随意改变项目目录结构。
+5. 不要引入当前阶段不需要的技术和依赖。
+6. 优先使用简单、可维护的实现。
+7. 不要删除已有测试。
+8. 新增后端功能必须考虑测试。
+9. 修改前端功能必须检查 TypeScript 和构建结果。
+10. 不得声称执行了实际上没有执行的测试。
+
+## 学习原则
+1. 代码应适合初学者阅读。
+2. 不要为了炫技使用复杂抽象。
+3. 完成任务后解释新增文件、关键函数和数据流。
+4. 说明重要设计决策及其原因。
+5. 不要一次性实现多个阶段的功能。
+
+## 安全原则
+1. 不得明文存储用户密码。
+2. 不得将密钥、Token 或数据库密码提交到 Git。
+3. 对用户输入进行校验。
+4. 认证接口需要考虑未授权访问。
+5. 不得擅自关闭已有安全检查。

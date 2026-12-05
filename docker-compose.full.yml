@@ -1,0 +1,53 @@
+# Optional full stack. It uses more memory than the daily compose file.
+# Prefer docker-compose.yml plus local Uvicorn and Vite on a 16GB machine.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: smartkb
+      POSTGRES_PASSWORD: smartkb_dev
+      POSTGRES_DB: smartkb
+    ports:
+      - "127.0.0.1:5432:5432"
+    mem_limit: 512m
+    volumes:
+      - smartkb-pg:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--maxmemory", "128mb", "--maxmemory-policy", "allkeys-lru"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    mem_limit: 192m
+
+  backend:
+    build: ./backend
+    mem_limit: 512m
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DATABASE_URL: postgresql://smartkb:smartkb_dev@postgres:5432/smartkb
+      REDIS_URL: redis://redis:6379/0
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in the environment}
+      EMBEDDING_BASE_URL: ${EMBEDDING_BASE_URL:-}
+      EMBEDDING_API_KEY: ${EMBEDDING_API_KEY:-}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-text-embedding-3-small}
+      EMBEDDING_DIMENSIONS: ${EMBEDDING_DIMENSIONS:-1536}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    depends_on:
+      - postgres
+      - redis
+
+  frontend:
+    build: ./frontend
+    mem_limit: 128m
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  smartkb-pg:
